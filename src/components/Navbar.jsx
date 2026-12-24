@@ -9,17 +9,18 @@ function Navbar() {
     }
 
     return (
-        <nav className="navbar">
+        <nav className="navbar" id="top">
             <a className="navbar-brand" href="#top">Ömer Murat Kirca</a>
             <button
                 className="navbar-toggle"
                 type="button"
                 aria-expanded={isMenuOpen}
                 aria-controls="primary-navigation"
+                aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
                 <span className="navbar-toggle-text">{isMenuOpen ? 'Close' : 'Menu'}</span>
-                <span className="navbar-toggle-icon" aria-hidden="true">
+                <span className={`navbar-toggle-icon${isMenuOpen ? ' is-open' : ''}`} aria-hidden="true">
                     <span />
                     <span />
                     <span />
