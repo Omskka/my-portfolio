@@ -480,6 +480,16 @@ h1 em {
   line-height: 1;
 }
 
+.work-coming-soon {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 48px 0;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(40px, 7vw, 76px);
+  font-style: italic;
+  text-align: center;
+}
+
 .work-column1,
 .work-column2 {
   display: flex;

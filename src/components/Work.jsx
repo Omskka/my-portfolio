@@ -21,16 +21,24 @@ const projects = [
     },
 ]
 
+const showProjects = false
+
 function Work() {
     return (
         <section className="work" id="work">
             <h2 className="selected-work-title">Selected work</h2>
-            <div className="work-column1">
-                {projects.slice(0, 2).map(p => <ProjectCard key={p.fileName} {...p} />)}
-            </div>
-            <div className="work-column2">
-                {projects.slice(2).map(p => <ProjectCard key={p.fileName} {...p} />)}
-            </div>
+            {showProjects ? (
+                <>
+                    <div className="work-column1">
+                        {projects.slice(0, 2).map(p => <ProjectCard key={p.fileName} {...p} />)}
+                    </div>
+                    <div className="work-column2">
+                        {projects.slice(2).map(p => <ProjectCard key={p.fileName} {...p} />)}
+                    </div>
+                </>
+            ) : (
+                <p className="work-coming-soon">Coming soon</p>
+            )}
         </section>
     )
 }
