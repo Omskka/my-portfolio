@@ -41,7 +41,7 @@ function Hero() {
             </div>
             <div className="hero-buttons">
                 <a className="hero-button" id="see-my-work-bt" href="#work">SEE MY WORK</a>
-                <a className="hero-button" id="get-in-touch-bt">GET IN TOUCH</a>
+                <a className="hero-button" href='#contact' id="get-in-touch-bt">GET IN TOUCH</a>
             </div>
             <div className="scroll-container">
                 <div className="scroll-track">
