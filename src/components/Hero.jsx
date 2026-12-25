@@ -1,4 +1,4 @@
-import me from '../assets/images/me.jpg'
+import me from '../assets/images/me.webp'
 import { FaInstagram, FaGithub, FaLinkedin } from 'react-icons/fa'
 
 const links = [
@@ -35,7 +35,7 @@ function Hero() {
                     <div className="art-half" />
                     <div className="art-star art-star--white" />
                     <div className="art-star art-star--sun" />
-                    <img className="art-photo" src={me} alt="Murat" />
+                    <img className="art-photo" src={me} alt="Murat" fetchPriority="high" />
                     <div className="art-sticker">Open for<br />work</div>
                 </div>
             </div>
