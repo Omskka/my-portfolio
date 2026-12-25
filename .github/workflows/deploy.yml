@@ -19,7 +19,36 @@ jobs:
         with:
           node-version: 24.12.0
       - run: npm ci
+      - name: Verify Firebase configuration
+        env:
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_ADMIN_UID: ${{ secrets.VITE_FIREBASE_ADMIN_UID }}
+        run: |
+          node --input-type=module -e '
+            const required = [
+              "VITE_FIREBASE_API_KEY",
+              "VITE_FIREBASE_AUTH_DOMAIN",
+              "VITE_FIREBASE_PROJECT_ID",
+              "VITE_FIREBASE_APP_ID",
+              "VITE_FIREBASE_ADMIN_UID"
+            ];
+            const missing = required.filter((key) => !process.env[key]);
+            if (missing.length) {
+              console.error(`Missing GitHub Actions secrets: ${missing.join(", ")}`);
+              process.exit(1);
+            }
+            console.log("Firebase configuration is present.");
+          '
       - run: npm run build
+        env:
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_ADMIN_UID: ${{ secrets.VITE_FIREBASE_ADMIN_UID }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

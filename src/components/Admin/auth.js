@@ -7,20 +7,24 @@ import {
 } from 'firebase/auth'
 
 const firebaseConfig = {
-    apiKey: 'AIzaSyCOrpTCE8f2QI3CW2IzS4VrUkYgh3Ipipk',
-    authDomain: 'personal-website-536df.firebaseapp.com',
-    projectId: 'personal-website-536df',
-    appId: '1:185793717133:web:18ef4a347f3862ec0d13c4',
+    apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+    authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+    projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+    appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
 
 const hasFirebaseConfig = Object.values(firebaseConfig).every(Boolean)
-const adminUid = '3ZoFyQHvQXPqTv5u3TPVNXyvkHL2'
+const adminUid = import.meta.env.VITE_FIREBASE_ADMIN_UID
 const firebaseApp = hasFirebaseConfig ? initializeApp(firebaseConfig) : null
 const auth = firebaseApp ? getAuth(firebaseApp) : null
 
 export function getAuthSetupError() {
-    if (!hasFirebaseConfig || !adminUid) {
-        return 'Firebase admin authentication is not configured.'
+    if (!hasFirebaseConfig) {
+        return 'Firebase web app config is missing from the VITE_FIREBASE_* environment variables.'
+    }
+
+    if (!adminUid) {
+        return 'The Firebase admin UID is missing from VITE_FIREBASE_ADMIN_UID.'
     }
 
     return ''
