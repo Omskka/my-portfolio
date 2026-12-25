@@ -10,7 +10,7 @@ const githubPagesSpaFallback = {
   },
 }
 
-export default defineConfig(({ command }) => ({
-  base: command === 'serve' ? '/' : '/my-portfolio/',
+export default defineConfig({
+  base: '/',
   plugins: [react(), githubPagesSpaFallback],
-}))
+})
